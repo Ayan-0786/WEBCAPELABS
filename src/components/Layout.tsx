@@ -224,13 +224,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     FAQ &amp; UPI Guide
                   </a>
                 </li>
-                {isAdmin && (
-                  <li>
-                    <Link to="/admin" className="hover:text-zinc-950 transition-colors">
-                      Admin Console
-                    </Link>
-                  </li>
-                )}
+                <li>
+                  <Link to="/admin" className="hover:text-zinc-950 transition-colors">
+                    {isAdmin ? 'Admin Console' : 'Admin Login'}
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -258,7 +256,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href={APP_CONFIG.siteUrl}
                 className="hover:text-zinc-950 transition-colors"
               >
-                webcapelabs.us.in
+                webcapelabs.vercel.app
               </a>
             </p>
             <p className="font-mono">

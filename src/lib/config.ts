@@ -1,13 +1,13 @@
 export const APP_CONFIG = {
   brandName: 'Webcapelabs',
-  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') || 'https://webcapelabs.us.in',
+  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') || 'https://webcapelabs.vercel.app',
   upiId: (import.meta.env.VITE_UPI_ID as string | undefined)?.trim() || 'webcapelabs@okaxis',
   upiMerchantName:
     (import.meta.env.VITE_UPI_MERCHANT_NAME as string | undefined)?.trim() ||
     'Webcapelabs',
   adminEmails: (
     (import.meta.env.VITE_ADMIN_EMAILS as string | undefined) ||
-    'mdmustafeezahmad@gmail.com'
+    'ayanmustafeez7@gmail.com,mdmustafeezahmad@gmail.com'
   )
     .split(',')
     .map((e) => e.trim().toLowerCase())

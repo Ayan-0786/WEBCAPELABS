@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /my-orders
 
-Sitemap: https://webcapelabs.us.in/sitemap.xml
+Sitemap: https://webcapelabs.vercel.app/sitemap.xml

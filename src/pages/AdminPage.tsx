@@ -45,7 +45,7 @@ export function AdminPage() {
     noindex: true,
   });
 
-  const { user, authReady, isAdmin, signInWithGoogle } = useAuth();
+  const { user, authReady, isAdmin, signInWithGoogle, signOut } = useAuth();
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<FilterTab>('ALL');
@@ -224,6 +224,16 @@ export function AdminPage() {
             for administrative order management. Database security rules enforce strict admin-only
             access to all client orders.
           </p>
+          <button
+            type="button"
+            onClick={async () => {
+              await signOut();
+              await signInWithGoogle();
+            }}
+            className="mt-6 px-5 py-2.5 text-sm font-medium text-white bg-zinc-950 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer"
+          >
+            Switch Google Account
+          </button>
         </div>
       </div>
     );

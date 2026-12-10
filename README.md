@@ -1,6 +1,6 @@
 # Webcapelabs — Custom Website Ordering & UPI Verification Storefront
 
-Live domain: `https://webcapelabs.us.in/`
+Live domain: `https://webcapelabs.vercel.app/`
 
 A production-ready custom website storefront and order management platform built with React, TypeScript, Tailwind CSS, and Firebase (Google OAuth 2.0 + Cloud Firestore).
 
@@ -54,8 +54,8 @@ A production-ready custom website storefront and order management platform built
 Copy `.env.example` to `.env.local` (or configure in AI Studio Secrets/Environment):
 
 ```env
-APP_URL="https://webcapelabs.us.in"
-VITE_SITE_URL="https://webcapelabs.us.in"
+APP_URL="https://webcapelabs.vercel.app"
+VITE_SITE_URL="https://webcapelabs.vercel.app"
 VITE_UPI_ID="webcapelabs@okaxis"
 VITE_UPI_MERCHANT_NAME="Webcapelabs"
 VITE_ADMIN_EMAILS="owner@example.com"
