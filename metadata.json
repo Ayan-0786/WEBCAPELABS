@@ -1,0 +1,6 @@
+{
+  "name": "Kova Webworks",
+  "description": "Custom website ordering and digital storefront platform with transparent packages, Google OAuth sign-in, UPI QR checkout, and manual admin verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

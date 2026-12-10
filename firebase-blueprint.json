@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated client or admin profile with mandatory verified phone number before ordering.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "description": "Verified Google email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User full display name."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^(\\+[1-9][0-9]{7,14})?$",
+          "description": "E.164 formatted mobile number required before submitting orders."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client", "admin"],
+          "description": "Access control role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "email", "displayName", "phoneNumber", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted database record granting administrative access to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "description": "Admin verified email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "WebsitePackage": {
+      "title": "WebsitePackage",
+      "description": "Public storefront website package offering with pricing and delivery timeline.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "features": {
+          "type": "array",
+          "description": "List of concrete deliverable features (max 12)."
+        },
+        "startingPrice": {
+          "type": "number",
+          "description": "Starting price in INR."
+        },
+        "deliveryEstimate": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "idealFor": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "slug", "category", "summary", "features", "startingPrice", "deliveryEstimate", "idealFor", "sortOrder", "updatedAt"]
+    },
+    "ProjectDetails": {
+      "title": "ProjectDetails",
+      "description": "Structured client requirements captured during order submission.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "features": {
+          "type": "array",
+          "description": "Selected feature add-ons and scope modules (1 to 15 items)."
+        },
+        "referenceNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "targetTimeline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "budgetRange": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        }
+      },
+      "required": ["brandName", "industry", "features", "referenceNotes", "targetTimeline", "budgetRange"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Custom website order record tracking project specifications, UPI UTR submission, and manual admin confirmation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "userPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^\\+[1-9][0-9]{7,14}$"
+        },
+        "websiteType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "packageSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "projectDetails": {
+          "type": "object",
+          "$ref": "#/entities/ProjectDetails"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total order amount in INR."
+        },
+        "upiReference": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9\\-/\\s]*$"
+        },
+        "paymentVerified": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING_PAYMENT", "PAYMENT_IN_PROCESS", "CONFIRMED", "REJECTED"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "userEmail",
+        "userPhone",
+        "websiteType",
+        "packageSlug",
+        "projectDetails",
+        "amount",
+        "upiReference",
+        "paymentVerified",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profiles storing verified email, phone number, and role. Readable/writable strictly by owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist keyed by Firebase Auth UID."
+    },
+    "/websitePackages/{packageId}": {
+      "schema": { "$ref": "#/entities/WebsitePackage" },
+      "description": "Publicly readable catalog of custom website packages; admin-only writes."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Website order records with PII isolation, mandatory profile phone verification, and action-based UPI state transitions."
+    }
+  }
+}
